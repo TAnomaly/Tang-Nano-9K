@@ -1,0 +1,15 @@
+# Gowin EDA build artifacts
+impl/
+*.user
+*.bak
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
+*.log
+*~

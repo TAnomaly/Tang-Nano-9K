@@ -1,0 +1,16 @@
+// Tang Nano 9K constraints - Bank 3 LVCMOS18 workaround
+// Active-low LEDs work fine at any IO voltage (sink to GND lights LED)
+IO_LOC "clk" 52;
+IO_PORT "clk" PULL_MODE=UP IO_TYPE=LVCMOS33;
+
+// LEDs on Bank 3 - use LVCMOS18 to match default bank VCCIO
+IO_LOC "led0" 10;
+IO_PORT "led0" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
+IO_LOC "led1" 11;
+IO_PORT "led1" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
+IO_LOC "led2" 13;
+IO_PORT "led2" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
+IO_LOC "led3" 14;
+IO_PORT "led3" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
+IO_LOC "led4" 15;
+IO_PORT "led4" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
