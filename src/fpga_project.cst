@@ -1,32 +1,37 @@
-// Tang Nano 9K constraints - Bank 3 LVCMOS18 workaround
+// Tang Nano 9K constraints - active config: DRONE PHASE 1 (MPU6050 WHO_AM_I)
 // Active-low LEDs work fine at any IO voltage (sink to GND lights LED)
+
 IO_LOC "clk" 52;
 IO_PORT "clk" PULL_MODE=UP IO_TYPE=LVCMOS33;
 
-// LEDs on Bank 3 - disabled for HDMI top (no led ports)
-// Re-enable when switching back to blink top
-//IO_LOC "led0" 10;
-//IO_PORT "led0" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
-//IO_LOC "led1" 11;
-//IO_PORT "led1" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
-//IO_LOC "led2" 13;
-//IO_PORT "led2" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
-//IO_LOC "led3" 14;
-//IO_PORT "led3" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
-//IO_LOC "led4" 15;
-//IO_PORT "led4" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
+// LEDs on Bank 3 - LVCMOS18 to match default bank VCCIO
+IO_LOC "led0" 10;
+IO_PORT "led0" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
+IO_LOC "led1" 11;
+IO_PORT "led1" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
+IO_LOC "led2" 13;
+IO_PORT "led2" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
+IO_LOC "led3" 14;
+IO_PORT "led3" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
+IO_LOC "led4" 15;
+IO_PORT "led4" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS18;
 
-// HDMI TMDS differential pairs (Bank 1, LVCMOS33D)
-// Pin syntax: "P_pin,N_pin"
-IO_LOC "tmds_d_p[0]" 71,70;
-IO_PORT "tmds_d_p[0]" PULL_MODE=NONE DRIVE=8;
-IO_LOC "tmds_d_p[1]" 73,72;
-IO_PORT "tmds_d_p[1]" PULL_MODE=NONE DRIVE=8;
-IO_LOC "tmds_d_p[2]" 75,74;
-IO_PORT "tmds_d_p[2]" PULL_MODE=NONE DRIVE=8;
-IO_LOC "tmds_clk_p" 69,68;
-IO_PORT "tmds_clk_p" PULL_MODE=NONE DRIVE=8;
+// I2C bus to MPU6050 (3.3V bank). Open-drain via tri-state.
+// PULL_MODE=UP enables internal weak pull-up (~50k); MPU6050 GY-521 already
+// has external 10k pull-ups, so this is just a fallback safety net.
+IO_LOC "sda" 25;
+IO_PORT "sda" PULL_MODE=UP IO_TYPE=LVCMOS33;
+IO_LOC "scl" 26;
+IO_PORT "scl" PULL_MODE=UP IO_TYPE=LVCMOS33;
 
-// HDMI reset (S2 button)
-IO_LOC "resetn" 4;
-IO_PORT "resetn" PULL_MODE=UP;
+// --- HDMI (disabled for drone phase) ---
+//IO_LOC "tmds_d_p[0]" 71,70;
+//IO_PORT "tmds_d_p[0]" PULL_MODE=NONE DRIVE=8;
+//IO_LOC "tmds_d_p[1]" 73,72;
+//IO_PORT "tmds_d_p[1]" PULL_MODE=NONE DRIVE=8;
+//IO_LOC "tmds_d_p[2]" 75,74;
+//IO_PORT "tmds_d_p[2]" PULL_MODE=NONE DRIVE=8;
+//IO_LOC "tmds_clk_p" 69,68;
+//IO_PORT "tmds_clk_p" PULL_MODE=NONE DRIVE=8;
+//IO_LOC "resetn" 4;
+//IO_PORT "resetn" PULL_MODE=UP;
